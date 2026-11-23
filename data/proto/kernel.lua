@@ -24,8 +24,8 @@ kernel.pressedKey = ""
 local gui_max_punct = 7
 local changed_punct = 1
 local gui_punct = Counter(gui_max_punct, 1, true)
-local gui_elements = { "restart", "fayly olega", "PelzigerFemj", "settings", "ptView", "you're gay", "trololo.mp3" }
-local gui_pathes = { "kernel.restart()", "explorer.setupExplorer()", "txt.setup()" }
+local gui_elements = { "restart", "exit", "fayly olega", "PelzigerFemj", "settings", "ptView", "you're gay" }
+local gui_pathes = { "kernel.restart()", "kernel.goDown()", "explorer.setupExplorer()", "txt.setup()" }
 
 local main_x = Counter(3, 1, true)
 local main_y = Counter(4, 1, false)
@@ -78,6 +78,7 @@ local function win_remove(idx)
 		kernel.opened_window[i] = nil
 	end
 end
+--тут если хотите быстрее загрузку перепешите открытые убрав закрытие файла конфига
 --подгрузка ярлыков
 function kernel.load_link()
 	local links = {}
@@ -132,7 +133,17 @@ function kernel.restart()
 	task.remove_all()
 	fillScreen(rgbTo565(0, 0, 0))
 end
-
+--выход из системы(exit code = 3)
+function kernel.goDown()
+	drawFsImage(0, 0, "/proto/res/protoIco.png")
+	setTextColor(rgbTo565(42, 82, 190))
+	drawCentreString("exit", 64, 140)
+	delay(700)
+	returned = 3
+	root.global_while = false
+	task.remove_all()
+	fillScreen(rgbTo565(0, 0, 0))
+end
 function kernel.load_ui_config(key)
 	_out = readConfig("/proto/user/config/uiConfig.conf", key)
 	if _out ~= nil then

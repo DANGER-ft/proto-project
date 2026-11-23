@@ -57,6 +57,12 @@ function explorer.input()
 		drawString(inputRead() .. "_", 26, 57)
 		kernel.pressedKey = "-1"
 	end
+	if kernel.pressedKey == "SPACE" then
+		inputAdd(" ")
+		fillRect(25, 56, 78, 8, hexTo565("#556677"))
+		drawString(inputRead() .. "_", 26, 57)
+		kernel.pressedKey = "-1"
+	end
 	if kernel.pressedKey ~= "-1" then
 		inputAdd(kernel.pressedKey)
 		fillRect(25, 56, 78, 8, hexTo565("#556677"))

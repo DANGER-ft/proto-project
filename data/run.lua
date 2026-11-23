@@ -1,6 +1,6 @@
 --не путать с немецкими дабл-эсками. тут 3
 print("S.S.S. started")
---хахахаха у меня ascii есть даже
+local rotation
 print([[
 
 
@@ -40,8 +40,14 @@ end
 
 function open_boot_config()
 	--TODO: хз допишу то что в названии функции.
-	drawImage("", 0, 0, 0)
-	wait(10000)
+	--чёрт быть не может я этим занялся капец
+	--lvgl... бож я терпеть его не могу зачем я его добавил????
+	rotation = getRotation()
+	setRotation(1)
+	fillScreen(hexTo565("#000000"))
+	drawRect(0, 0, 160, 128, hexTo565("#191967"))
+	drawCentreString("null", 80, 64)
+	--так.. в общем хз что туда писать, главное это то что я хоть что то сделал
 end
 
 --функция смерти
@@ -70,7 +76,7 @@ else
 end
 
 --отладка
-print("run sys..")
+print("run system..")
 print("booting: " .. readConfig(path_to_boot, "name"))
 print("version: " .. readConfig(path_to_boot, "version"))
 print("first setup file: " .. readConfig(path_to_boot, "boot"))

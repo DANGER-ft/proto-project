@@ -49,7 +49,7 @@ function graph.inputTick()
 		fillRect(25, 56, 78, 9, hexTo565(color))
 		kernel.pressedKey = "-1"
 	end
-		if kernel.pressedKey == "SPACE" then
+	if kernel.pressedKey == "SPACE" then
 		text = text .. " "
 		fillRect(25, 56, 78, 9, hexTo565(color))
 		kernel.pressedKey = "-1"
@@ -59,7 +59,6 @@ function graph.inputTick()
 		fillRect(25, 56, 78, 9, hexTo565(color))
 		kernel.pressedKey = "-1"
 	end
-
 end
 --инициализация
 function graph.input(label, col, btnCol, textCol)
@@ -102,4 +101,7 @@ function graph.input(label, col, btnCol, textCol)
 	drawString("ENT", 80, 77)
 	--Теперь лучше, раньше был while true
 	task.add_function(2, "loop", "graph.inputTick()")
+end
+function graph.getSize(line)
+	return #line * 8
 end

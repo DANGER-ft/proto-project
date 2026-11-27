@@ -61,7 +61,7 @@ local function die()
 end
 
 drawImage("/boot.png", 0, 0, 0)
-wait(2000)
+wait(700)
 print("next step of loading..")
 
 --загрузочник
